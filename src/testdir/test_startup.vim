@@ -13,6 +13,26 @@ func Test_startup_script()
   set noshowmode
 endfunc
 
+func Test_startup_script_continuation_lines()
+  let after =<< trim [CODE]
+    set nocompatible viminfo+=nviminfo
+    set cpo+=C
+    try
+      source $VIMRUNTIME/defaults.vim
+    catch
+      call (v:errors, v:exception)
+    endtry
+    call writefile(v:errors, 'Xresult')
+    qall
+  [CODE]
+
+  if RunVim([], after, '')
+    call assert_equal([], readfile('Xresult'))
+  endif
+
+  call delete('Xresult')
+endfunc
+
 " Verify the order in which plugins are loaded:
 " 1. plugins in non-after directories
 " 2. packages
