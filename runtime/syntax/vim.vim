@@ -1469,8 +1469,8 @@ syn match	vimSubst_	contained	"\%(s\%[ubstitute]\|sm\%[agic]\|sno\%[magic]\)[_#]
 syn match	vimSubst_	contained	"\%(s\%[ubstitute]\|sm\%[agic]\|sno\%[magic]\)\%(\d\+\)\@="	skipwhite nextgroup=vimSubstCount,vimPrintFlag
 syn match	vimSubstFlagErr	contained	"[^< \t\r|]\+" contains=vimSubstFlags
 " & and # after :s are always pattern delimiters not flags
-syn match	vimSubstFlags	contained	"[&cegiIlnpr#]\+"	skipwhite nextgroup=vimSubstCount,vimPrintFlag
-syn match	vimSubstCount	contained	"\d\+"	skipwhite nextgroup=vimPrintFlag
+syn match	vimSubstFlags	contained	"&[cegiIlnpr#]*\|[cegiIlnpr#]\+"	skipwhite nextgroup=vimSubstCount,vimPrintFlag
+syn match	vimSubstCount	contained	"\d\+"		skipwhite nextgroup=vimPrintFlag
 " TODO: Vim9 illegal separators for abbreviated :s form are [-.:], :su\%[...] required
 "     : # is allowed but "not recommended" (see :h pattern-delimiter)
 syn region	vimSubstPat	contained
@@ -1500,21 +1500,10 @@ syn match	vimCollClass	contained 	transparent	"\%#=1\[:\(alnum\|alpha\|blank\|cn
 syn match	vimSubstSubstr	contained	"\\z\=\d"
 syn match	vimSubstTwoBS	contained	"\\\\"
 
-" TODO: flags, unlike count, must follow immediately
-syn match	vimSubst	contained	"&&\="	skipwhite nextgroup=vimSubstFlags,vimSubstCount,vimPrintFlag
-syn match	vimSubst	contained	"\~&\="	skipwhite nextgroup=vimSubstFlags,vimSubstCount,vimPrintFlag
+syn match	vimSubst	contained	"&"	skipwhite nextgroup=vimSubstFlags,vimSubstCount,vimPrintFlag
+syn match	vimSubst	contained	"\~"	skipwhite nextgroup=vimSubstFlags,vimSubstCount,vimPrintFlag
 
-" two and three letter variants (matched as :s + flags, count may follow immediately)
-syn match	vimSubst	contained	"\<sc[egiIlnp]\=\a\@!"	skipwhite nextgroup=vimSubstCount,vimPrintFlag	contains=vimSubstFlags
-syn match	vimSubst	contained	"\<sg[ceiIlnpr]\=\a\@!"	skipwhite nextgroup=vimSubstCount,vimPrintFlag	contains=vimSubstFlags
-syn match	vimSubst	contained	"\<si[ceInpr]\=\a\@!"	skipwhite nextgroup=vimSubstCount,vimPrintFlag	contains=vimSubstFlags
-syn match	vimSubst	contained	"\<sI[ceginplr]\=\a\@!"	skipwhite nextgroup=vimSubstCount,vimPrintFlag	contains=vimSubstFlags
-syn match	vimSubst	contained	"\<sr[cgiInplr]\=\a\@!"	skipwhite nextgroup=vimSubstCount,vimPrintFlag	contains=vimSubstFlags
-syn match	vimSubst_	contained	"sc[egiIlnp]\=\a\@!"	skipwhite nextgroup=vimSubstCount,vimPrintFlag	contains=vimSubstFlags
-syn match	vimSubst_	contained	"sg[ceiIlnpr]\=\a\@!"	skipwhite nextgroup=vimSubstCount,vimPrintFlag	contains=vimSubstFlags
-syn match	vimSubst_	contained	"si[ceInpr]\=\a\@!"	skipwhite nextgroup=vimSubstCount,vimPrintFlag	contains=vimSubstFlags
-syn match	vimSubst_	contained	"sI[ceginplr]\=\a\@!"	skipwhite nextgroup=vimSubstCount,vimPrintFlag	contains=vimSubstFlags
-syn match	vimSubst_	contained	"sr[cgiInplr]\=\a\@!"	skipwhite nextgroup=vimSubstCount,vimPrintFlag	contains=vimSubstFlags
+syn match	vimSubst	contained	"\<s[cgiIr][cegiInrlp]*\a\@!"	skipwhite nextgroup=vimSubstCount,vimPrintFlag	contains=vimSubstFlags
 
 " Vi compatibility
 syn match	vimSubstDelim	contained	"\\"

@@ -269,16 +269,23 @@ sgi42
 :sIc | :sIe | :sIg | :sIi | :sI  | :sIn | :sIp | :sIl | :sIr
 :src |      | :srg | :sri | :srI | :srn | :srp | :srl | :sr
 
+" commands - [elnp] flags cannot start a :s[flags] sequence
+se
+sn
+sne
+sl
+sle
+slee
+sleep
+sp
+spl
+spli
 
-" exceptions
-:scr  " is  `:scriptnames`
-:se   " is  `:set`
-:sig  " is  `:sign`
-:sil  " is  `:silent`
-:sn   " is  `:snext`
-:sp   " is  `:split`
-:sl   " is  `:sleep`
-:sre  " is  `:srewind`
+" commands - these have priority over :s[flags]
+scr " scriptnames
+sig " sign
+sil " silent
+sre " srewind
 
 
 " Vi compatibility

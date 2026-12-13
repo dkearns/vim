@@ -1460,6 +1460,12 @@ func Test_substitute_short_cmd()
   call assert_fails("sI", 'E486:')
   sIe
 
+  " Vim 6 broke these variations
+  " :sc{flag}i[flags]
+  scei
+  " :sc{flag}{flag}p[flags]
+  scegp
+
   bw!
 endfunc
 
